@@ -1,0 +1,10 @@
+# Load with:
+#   Agent.from_file('agent.yaml', capability_namespace=CapabilityNamespace(entry_points='pydantic_ai.capabilities'))
+model: anthropic:claude-sonnet-5-5
+instructions: You are a market researcher. Answer with a short summary and the URLs you relied on.
+capabilities:
+  - BrightData:
+      engine: google
+      country: de
+      max_results: 8
+      exclude_domains: [pinterest.com]
