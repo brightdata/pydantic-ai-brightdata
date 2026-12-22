@@ -218,7 +218,7 @@ capability = BrightData(client=FakeClient(), scrapers=False)
 
 ## Pricing
 
-Bright Data's free tier includes 5,000 requests or records a month, shared across products, with no credit card required. A search or a page read is one request, and each record a scraper returns is one record. See [pricing](https://brightdata.com/pricing?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=pydantic-ai-brightdata) for paid plans.
+Bright Data's free tier includes 5,000 credits a month, shared across products. Reading pages uses the Web Unlocker API, which also needs a verified business email and a payment method on the account. A search, a page read or a scraper record uses one credit. See [pricing](https://brightdata.com/pricing?utm_source=alg&utm_medium=referral&utm_campaign=oss-repos&utm_content=pydantic-ai-brightdata) for paid plans.
 
 ## Development
 
