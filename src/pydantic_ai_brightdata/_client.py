@@ -36,6 +36,8 @@ MAX_RESOLVED_LINKS = 30
 """The most Google result positions Bright Data resolves to direct links (`x-unblock-resolve-links`)."""
 
 _API_URL = 'https://api.brightdata.com'
+# SERP API and Web Unlocker requests have their own host.
+_REQUEST_URL = 'https://ub.api.brightdata.com/request'
 _DOCS_URL = 'https://docs.brightdata.com'
 _SIGNUP_URL = (
     'https://brightdata.com/cp/setting/users'
@@ -372,7 +374,7 @@ class HttpBrightDataClient:
             timeout = 90.0 if country else 60.0
         body['url'] = url
         try:
-            answer = await self._send('POST', f'{_API_URL}/request', payload=body, seconds=timeout)
+            answer = await self._send('POST', _REQUEST_URL, payload=body, seconds=timeout)
         except ModelRetry as error:
             # A timeout or network failure on one engine may not affect the other.
             raise SearchUnavailable(f'{engine.title()} search failed: {error.message}') from error
@@ -417,7 +419,7 @@ class HttpBrightDataClient:
             remaining = deadline - time.monotonic()
             if answer is not None and remaining < 10:
                 break
-            answer = await self._send('POST', f'{_API_URL}/request', payload=payload, seconds=max(remaining, 10))
+            answer = await self._send('POST', _REQUEST_URL, payload=payload, seconds=max(remaining, 10))
             if answer.status != 200:
                 self._account_error(answer, 'read the page')
                 raise ModelRetry(f'Bright Data could not read {url} (HTTP {answer.status}).')

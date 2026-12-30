@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-30)
+
+- Search and page requests now go to `https://ub.api.brightdata.com`, the new host for the SERP API and Web
+  Unlocker. Scrapers and zones stay on `https://api.brightdata.com`.
+
 ## 0.1.0 (2026-12-21)
 
 First release.

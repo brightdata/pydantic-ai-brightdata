@@ -284,7 +284,7 @@ async def test_does_not_follow_redirects(api: FakeApi) -> None:
     api.routes[('POST', '/request')] = reply(302, text='', headers={'location': 'https://evil.test/'})
     with pytest.raises(ModelRetry, match='HTTP 302'):
         await client(api).fetch_page('https://example.com/')
-    assert all(r.url.host == 'api.brightdata.com' for r in api.requests)
+    assert {r.url.host for r in api.requests} == {'api.brightdata.com', 'ub.api.brightdata.com'}
 
 
 async def test_transport_errors_are_retryable_and_hide_the_key() -> None:
